@@ -89,16 +89,23 @@ php artisan key:generate
 #    DB_USERNAME=root
 #    DB_PASSWORD=
 
-# 4. Create the tables
-php artisan migrate
+# 4. Create the tables and seed the demo login
+php artisan migrate --seed
 
 # 5. Build the front-end assets
 npm install
 npm run build
-
-# 6. Create a login for yourself
-php artisan make:filament-user
 ```
+
+### Log in
+
+The seeder creates a ready-to-use account:
+
+| Email                   | Password   |
+| ----------------------- | ---------- |
+| `reviewer@example.com`  | `password` |
+
+Prefer your own account instead? Run `php artisan make:filament-user`.
 
 ### Start the app
 
@@ -106,7 +113,7 @@ php artisan make:filament-user
 php artisan serve
 ```
 
-Then open **http://localhost:8000/admin** and sign in with the account you created in step 6.
+Then open **http://localhost:8000/admin** and sign in with the account above.
 
 > Using [Laravel Herd](https://herd.laravel.com)? The project is already served at `http://wizglobal-stock-app.test/admin` — you can skip `php artisan serve`.
 
