@@ -28,7 +28,7 @@ class StockPerformanceService
     /**
      * Recompute every stock's performance and replace the stored projection.
      *
-     * @return int  The number of stocks summarised.
+     * @return int The number of stocks summarised.
      */
     public function rebuild(): int
     {

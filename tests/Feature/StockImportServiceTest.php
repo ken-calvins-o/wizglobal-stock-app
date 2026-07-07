@@ -1,8 +1,10 @@
 <?php
 
+use App\Models\StockPerformance;
 use App\Models\StockPrice;
 use App\Services\Exceptions\InvalidStockCsvException;
 use App\Services\StockImportService;
+use App\Services\StockPerformanceService;
 
 /**
  * Write a CSV to a temporary file and return its path.
@@ -122,8 +124,8 @@ it('feeds the performance projection after import', function () {
     CSV);
 
     $this->service->import($path);
-    app(App\Services\StockPerformanceService::class)->rebuild();
+    app(StockPerformanceService::class)->rebuild();
 
-    expect(App\Models\StockPerformance::firstWhere('stock', 'Safaricom')->percentage_gain)
+    expect(StockPerformance::firstWhere('stock', 'Safaricom')->percentage_gain)
         ->toBe(25.0);
 });

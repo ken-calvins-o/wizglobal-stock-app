@@ -114,7 +114,7 @@ class StockImportService
      * Read the header row and resolve the index of each required column.
      *
      * @param  resource  $handle
-     * @return array<string, int>  Column name => zero-based index.
+     * @return array<string, int> Column name => zero-based index.
      */
     private function mapColumns($handle): array
     {
